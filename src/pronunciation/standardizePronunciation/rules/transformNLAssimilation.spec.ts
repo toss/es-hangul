@@ -92,4 +92,40 @@ describe('transformNLAssimilation', () => {
       },
     });
   });
+
+  it('예외사항 - 중성이 ㄴ/ㄹ 덧나는 모음이 아니고 받침이 ㄴ·ㄹ인 경우 기존 동작을 유지한다', () => {
+    const current = defined(disassembleCompleteCharacter('윤'));
+    const next = defined(disassembleCompleteCharacter('여'));
+
+    expect(transformNLAssimilation(current, next)).toEqual({
+      current: {
+        choseong: 'ㅇ',
+        jungseong: 'ㅠ',
+        jongseong: 'ㄴ',
+      },
+      next: {
+        choseong: 'ㄴ',
+        jungseong: 'ㅕ',
+        jongseong: '',
+      },
+    });
+  });
+
+  it('예외사항 - 중성이 ㄴ/ㄹ 덧나는 모음이 아니고 받침이 자음군 단순화나 ㄴ·ㄹ이 아닌 경우 후속 규칙에서 처리되도록 그대로 반환한다', () => {
+    const current = defined(disassembleCompleteCharacter('식'));
+    const next = defined(disassembleCompleteCharacter('용'));
+
+    expect(transformNLAssimilation(current, next)).toEqual({
+      current: {
+        choseong: 'ㅅ',
+        jungseong: 'ㅣ',
+        jongseong: 'ㄱ',
+      },
+      next: {
+        choseong: 'ㅇ',
+        jungseong: 'ㅛ',
+        jongseong: 'ㅇ',
+      },
+    });
+  });
 });
