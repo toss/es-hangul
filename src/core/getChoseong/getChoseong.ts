@@ -19,7 +19,7 @@ export function getChoseong(word: string, options: { keepNonHangul?: boolean } =
 
   if (keepNonHangul) {
     return word
-      .normalize('NFD')
+      .replace(/[가-힣]+/g, syllables => syllables.normalize('NFD'))
       .replace(REMOVE_NFD_JUNG_JONG_REGEX, '')
       .replace(CHOOSE_NFD_CHOSEONG_REGEX, $0 => CHOSEONGS[$0.charCodeAt(0) - 0x1100]);
   }
