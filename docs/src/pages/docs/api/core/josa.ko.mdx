@@ -27,7 +27,8 @@ function josa(
     | '으로서/로서'
     | '으로써/로써'
     | '으로부터/로부터'
-    | '이라/라'
+    | '이라/라',
+  options?: { ignoreNonHangul?: boolean }
 ): string;
 ```
 
@@ -38,6 +39,15 @@ josa('샴푸', '이/가'); // '샴푸가'
 josa('칫솔', '이/가'); // '칫솔이'
 josa('바깥', '으로/로'); // '바깥으로'
 josa('내부', '으로/로'); // '내부로'
+```
+
+## 한글 음절이 아닌 끝 글자 무시하기
+
+`ignoreNonHangul`을 `true`로 설정하면 문자열의 마지막 글자가 완성된 한글 음절(`가`–`힣`)이 아닐 때 원본을 반환합니다. 화면의 언어 설정이 아닌 마지막 글자만 확인합니다. 영문 약어 처리 등 기존 기본 동작과 `josa.pick()`은 그대로입니다.
+
+```typescript
+josa('Shampoo', '이/가', { ignoreNonHangul: true }); // 'Shampoo'
+josa('샴푸', '이/가', { ignoreNonHangul: true }); // '샴푸가'
 ```
 
 ## 사용해보기
