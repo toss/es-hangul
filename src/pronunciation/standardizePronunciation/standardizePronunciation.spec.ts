@@ -188,6 +188,13 @@ describe('standardizePronunciation', () => {
         expect(standardizePronunciation('꽂히다')).toBe('꼬치다');
       });
 
+      it('[붙임 1] 받침 "ㄲ, ㅋ, ㄳ, ㅍ, ㅄ"은 대표음 "ㄱ, ㅂ"으로 바뀐 뒤 첫소리 "ㅎ"과 합쳐서 "ㅋ, ㅍ"으로 발음한다', () => {
+        expect(standardizePronunciation('값하다')).toBe('가파다');
+        expect(standardizePronunciation('부엌하고')).toBe('부어카고');
+        expect(standardizePronunciation('앞하고')).toBe('아파고');
+        expect(standardizePronunciation('넋하고')).toBe('너카고');
+      });
+
       it('"ㅎ, ㄶ, ㅀ" 뒤에 "ㅅ"이 결합되는 경우에는, "ㅅ"을 "ㅆ"으로 발음한다', () => {
         expect(standardizePronunciation('닿소')).toBe('다쏘');
         expect(standardizePronunciation('많소')).toBe('만쏘');
