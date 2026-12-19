@@ -322,6 +322,12 @@ describe('standardizePronunciation', () => {
         expect(standardizePronunciation('떫지')).toBe('떨찌');
       });
 
+      it('"ㄼ"으로 끝나는 체언 뒤의 "ㅂ"은 된소리로 발음하지 않는다', () => {
+        expect(standardizePronunciation('여덟보다')).toBe('여덜보다');
+        expect(standardizePronunciation('여덟부터')).toBe('여덜부터');
+        expect(standardizePronunciation('여덟밖에')).toBe('여덜바께');
+      });
+
       it('어간 받침 뒤 음절의 받침이 "자음군 단순화" 대상이면 24·25항의 된소리를 적용하지 않는다', () => {
         expect(standardizePronunciation('힘듦')).toBe('힘듬');
         expect(standardizePronunciation('점잖다')).toBe('점잔타');
