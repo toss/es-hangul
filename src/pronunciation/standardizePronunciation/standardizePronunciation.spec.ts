@@ -35,6 +35,13 @@ describe('standardizePronunciation', () => {
         expect(standardizePronunciation('히읗이')).toBe('히으시');
       });
 
+      it('자모의 이름 앞에 따옴표, 괄호 등 한글이 아닌 문자가 있어도 같은 규칙을 적용한다', () => {
+        expect(standardizePronunciation('(디귿이)')).toBe('(디그시)');
+        expect(standardizePronunciation('“히읗이”')).toBe('“히으시”');
+        expect(standardizePronunciation('"디귿"각이')).toBe('"디귿"까기');
+        expect(standardizePronunciation('"피읖"밥이')).toBe('"피읍"빠비');
+      });
+
       it('자모의 이름이 "ㄱ, ㄴ, ㄹ, ㅁ, ㅂ, ㅅ, ㅇ"일 경우', () => {
         expect(standardizePronunciation('기역이')).toBe('기여기');
         expect(standardizePronunciation('니은이')).toBe('니으니');
@@ -109,6 +116,14 @@ describe('standardizePronunciation', () => {
         expect(standardizePronunciation('석류')).toBe('성뉴');
         expect(standardizePronunciation('협력')).toBe('혐녁');
         expect(standardizePronunciation('법리')).toBe('범니');
+      });
+
+      it('대표음이 "ㄱ, ㅂ, ㅁ"인 받침 뒤에 연결되는 "ㄹ"도 "ㄴ"으로 발음한다', () => {
+        expect(standardizePronunciation('닭라면')).toBe('당나면');
+        expect(standardizePronunciation('흙라면')).toBe('흥나면');
+        expect(standardizePronunciation('부엌라면')).toBe('부엉나면');
+        expect(standardizePronunciation('값라면')).toBe('감나면');
+        expect(standardizePronunciation('앞라면')).toBe('암나면');
       });
     });
 
@@ -188,6 +203,13 @@ describe('standardizePronunciation', () => {
         expect(standardizePronunciation('꽂히다')).toBe('꼬치다');
       });
 
+      it('[붙임 1] 받침 "ㄲ, ㅋ, ㄳ, ㅍ, ㅄ"은 대표음 "ㄱ, ㅂ"으로 바뀐 뒤 첫소리 "ㅎ"과 합쳐서 "ㅋ, ㅍ"으로 발음한다', () => {
+        expect(standardizePronunciation('값하다')).toBe('가파다');
+        expect(standardizePronunciation('부엌하고')).toBe('부어카고');
+        expect(standardizePronunciation('앞하고')).toBe('아파고');
+        expect(standardizePronunciation('넋하고')).toBe('너카고');
+      });
+
       it('"ㅎ, ㄶ, ㅀ" 뒤에 "ㅅ"이 결합되는 경우에는, "ㅅ"을 "ㅆ"으로 발음한다', () => {
         expect(standardizePronunciation('닿소')).toBe('다쏘');
         expect(standardizePronunciation('많소')).toBe('만쏘');
@@ -219,6 +241,8 @@ describe('standardizePronunciation', () => {
       it('"다음 음절이 없는 경우"', () => {
         expect(standardizePronunciation('많')).toBe('만');
         expect(standardizePronunciation('싫')).toBe('실');
+        expect(standardizePronunciation('히읗')).toBe('히읃');
+        expect(standardizePronunciation('히읗만')).toBe('히은만');
       });
     });
 
@@ -292,6 +316,13 @@ describe('standardizePronunciation', () => {
         expect(standardizePronunciation('넋받이')).toBe('넉빠지');
         expect(standardizePronunciation('삯돈')).toBe('삭똔');
       });
+
+      it('다음 음절의 받침이 "자음군 단순화" 대상이어도 23항의 된소리는 적용한다', () => {
+        expect(standardizePronunciation('책값')).toBe('책깝');
+        expect(standardizePronunciation('옷값')).toBe('옫깝');
+        expect(standardizePronunciation('같잖다')).toBe('갇짠타');
+        expect(standardizePronunciation('값지다')).toBe('갑찌다');
+      });
     });
 
     describe('24항', () => {
@@ -313,6 +344,17 @@ describe('standardizePronunciation', () => {
         expect(standardizePronunciation('핥다')).toBe('할따');
         expect(standardizePronunciation('훑소')).toBe('훌쏘');
         expect(standardizePronunciation('떫지')).toBe('떨찌');
+      });
+
+      it('"ㄼ"으로 끝나는 체언 뒤의 "ㅂ"은 된소리로 발음하지 않는다', () => {
+        expect(standardizePronunciation('여덟보다')).toBe('여덜보다');
+        expect(standardizePronunciation('여덟부터')).toBe('여덜부터');
+        expect(standardizePronunciation('여덟밖에')).toBe('여덜바께');
+      });
+
+      it('어간 받침 뒤 음절의 받침이 "자음군 단순화" 대상이면 24·25항의 된소리를 적용하지 않는다', () => {
+        expect(standardizePronunciation('힘듦')).toBe('힘듬');
+        expect(standardizePronunciation('점잖다')).toBe('점잔타');
       });
     });
   });

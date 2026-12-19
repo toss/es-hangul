@@ -55,6 +55,19 @@ describe('transformHardConversion', () => {
     });
   });
 
+  it('23항 - 다음 음절의 받침이 "자음군 단순화" 대상이어도 23항의 된소리는 그대로 적용한다', () => {
+    const current = defined(disassembleCompleteCharacter('책'));
+    const next = defined(disassembleCompleteCharacter('값'));
+
+    expect(transformHardConversion(current, next)).toEqual({
+      next: {
+        choseong: 'ㄲ',
+        jungseong: 'ㅏ',
+        jongseong: 'ㅂㅅ',
+      },
+    });
+  });
+
   it('번외 - 현재 음절의 받침이 "자음군 단순화" 대상에 해당하지만, 다음 음절의 초성이 "음가가 없는 자음"일 경우에는 된소리로 발음하지 않는다', () => {
     const current = defined(disassembleCompleteCharacter('삶'));
     const next = defined(disassembleCompleteCharacter('은'));

@@ -50,6 +50,7 @@ describe('romanize', () => {
     expect(romanize('월곶')).toBe('wolgot');
     expect(romanize('벚꽃')).toBe('beotkkot');
     expect(romanize('한밭')).toBe('hanbat');
+    expect(romanize('히읗')).toBe('hieut');
   });
 
   it('"ㄹ"은 모음 앞에서는 "r"로, 자음 앞이나 어말에서는 "l"로 적는다. 단, "ㄹㄹ"은 "ll"로 적는다', () => {
@@ -73,6 +74,7 @@ describe('romanize', () => {
     expect(romanize('한국어!')).toBe('hangugeo!');
     expect(romanize('')).toBe('');
     expect(romanize('!?/')).toBe('!?/');
+    expect(romanize('"피읖"밥이')).toBe('"pieup"babi');
   });
 
   it('한글과 영어가 혼합된 경우에는 영어는 그대로 반환된다', () => {

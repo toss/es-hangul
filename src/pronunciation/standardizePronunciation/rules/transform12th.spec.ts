@@ -70,6 +70,24 @@ describe('transform12th', () => {
     });
   });
 
+  it('[붙임 1] 받침 "ㄲ, ㅋ, ㄳ, ㅍ, ㅄ"은 대표음으로 바뀐 뒤 첫소리 "ㅎ"과 합쳐서 "ㅋ, ㅍ"으로 발음한다', () => {
+    const current = defined(disassembleCompleteCharacter('값'));
+    const next = defined(disassembleCompleteCharacter('하'));
+
+    expect(transform12th(current, next)).toEqual({
+      current: {
+        choseong: 'ㄱ',
+        jungseong: 'ㅏ',
+        jongseong: '',
+      },
+      next: {
+        choseong: 'ㅍ',
+        jungseong: 'ㅏ',
+        jongseong: '',
+      },
+    });
+  });
+
   it('"ㅎ, ㄶ, ㅀ" 뒤에 "ㅅ"이 결합되는 경우에는, "ㅅ"을 "ㅆ"으로 발음한다', () => {
     const current = defined(disassembleCompleteCharacter('닿'));
     const next = defined(disassembleCompleteCharacter('소'));
@@ -151,6 +169,20 @@ describe('transform12th', () => {
         choseong: 'ㅁ',
         jungseong: 'ㅏ',
         jongseong: 'ㄴ',
+      },
+      next: null,
+    });
+  });
+
+  it('다음 음절이 없을 때 받침 "ㅎ"은 대표음 "ㄷ"으로 발음한다', () => {
+    const current = defined(disassembleCompleteCharacter('읗'));
+    const next = null;
+
+    expect(transform12th(current, next)).toEqual({
+      current: {
+        choseong: 'ㅇ',
+        jungseong: 'ㅡ',
+        jongseong: 'ㄷ',
       },
       next: null,
     });

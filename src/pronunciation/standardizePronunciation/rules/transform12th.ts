@@ -1,9 +1,10 @@
-import { arrayIncludes } from '@/_internal';
+import { arrayIncludes, hasProperty } from '@/_internal';
 import {
   발음변환_받침_ㅎ,
   발음변환_받침_ㅎ_발음,
   발음변환_첫소리_ㅎ,
   발음변환_첫소리_ㅎ_ㄷ대표음,
+  발음변환_첫소리_ㅎ_대표음,
   발음변환_첫소리_ㅎ_발음,
   음가가_없는_자음,
 } from '../constants';
@@ -94,7 +95,8 @@ function handleNextChoseongIsㅇ(current: Syllable, next: Syllable): ReturnSylla
 function handleCurrentJongseongIsㅇ(current: Syllable): Pick<ReturnSyllables, 'current'> {
   const updatedCurrent = { ...current };
 
-  updatedCurrent.jongseong = replace받침ㅎ(updatedCurrent);
+  // 말끝의 받침 'ㅎ'은 대표음 [ㄷ]으로 발음한다. (예: 히읗[히읃])
+  updatedCurrent.jongseong = updatedCurrent.jongseong === 'ㅎ' ? 'ㄷ' : replace받침ㅎ(updatedCurrent);
   return { current: updatedCurrent };
 }
 
@@ -116,6 +118,13 @@ function handleNextChoseongIsㅎ(current: Syllable, next: Nullable<Syllable>): N
     arrayIncludes(['ㅎ'], updatedNext?.choseong)
   ) {
     updatedNext.choseong = 'ㅌ';
+    updatedCurrent.jongseong = '';
+  } else if (
+    // 제12항 [붙임 1] 해설: 받침 'ㄲ, ㅋ, ㄳ, ㅍ, ㅄ'은 대표음 [ㄱ, ㅂ]으로 바뀐 뒤 첫소리 'ㅎ'과 합쳐 [ㅋ, ㅍ]으로 발음한다.
+    hasProperty(발음변환_첫소리_ㅎ_대표음, updatedCurrent.jongseong) &&
+    updatedNext?.choseong === 'ㅎ'
+  ) {
+    updatedNext.choseong = 발음변환_첫소리_ㅎ_대표음[updatedCurrent.jongseong];
     updatedCurrent.jongseong = '';
   }
   return { current: updatedCurrent, next: updatedNext };
