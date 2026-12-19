@@ -110,6 +110,14 @@ describe('standardizePronunciation', () => {
         expect(standardizePronunciation('협력')).toBe('혐녁');
         expect(standardizePronunciation('법리')).toBe('범니');
       });
+
+      it('대표음이 "ㄱ, ㅂ, ㅁ"인 받침 뒤에 연결되는 "ㄹ"도 "ㄴ"으로 발음한다', () => {
+        expect(standardizePronunciation('닭라면')).toBe('당나면');
+        expect(standardizePronunciation('흙라면')).toBe('흥나면');
+        expect(standardizePronunciation('부엌라면')).toBe('부엉나면');
+        expect(standardizePronunciation('값라면')).toBe('감나면');
+        expect(standardizePronunciation('앞라면')).toBe('암나면');
+      });
     });
 
     describe('18항: 받침 "ㄱ, ㄲ, ㅋ, ㄳ, ㄺ" / "ㄷ, ㅅ, ㅆ, ㅈ, ㅊ, ㅌ, ㅎ" / "ㅂ, ㅍ, ㄼ, ㄿ, ㅄ"은 "ㄴ, ㅁ" 앞에서 "ㅇ, ㄴ, ㅁ"으로 발음한다', () => {

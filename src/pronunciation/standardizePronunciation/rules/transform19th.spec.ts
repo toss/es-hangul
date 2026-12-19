@@ -28,4 +28,17 @@ describe('transform19th', () => {
       },
     });
   });
+
+  it('대표음이 "ㄱ, ㅂ, ㅁ"인 받침 뒤에 연결되는 "ㄹ"도 "ㄴ"으로 발음한다', () => {
+    const current = defined(disassembleCompleteCharacter('닭'));
+    const next = defined(disassembleCompleteCharacter('라'));
+
+    expect(transform19th(current, next)).toEqual({
+      next: {
+        choseong: 'ㄴ',
+        jungseong: 'ㅏ',
+        jongseong: '',
+      },
+    });
+  });
 });
