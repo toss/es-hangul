@@ -17,17 +17,16 @@ export function transformHardConversion(
   const next = { ...nextSyllable };
 
   if (hasProperty(된소리, next.choseong)) {
-    // [예외 처리]
-    // 다음 글자의 종성(받침)이 자음군 단순화 대상에 해당할 경우,
-    // 자음군이 단순화되면서 남은 받침이 비음화되거나 연음되어,
-    // 일반적인 된소리 현상이 발생하지 않는다.
-    // 따라서 이 경우에는 된소리 변화를 적용하지 않고 그대로 반환한다.
-    if (arrayIncludes(자음군_단순화, next.jongseong)) {
-      return { next };
-    }
-
+    // 제23항은 예외 없이 적용된다. (예: 책값[책깝], 같잖다[갇짠타])
     const 제23항조건 = arrayIncludes(된소리_받침, currentSyllable.jongseong);
-    const 제24_25항조건 = arrayIncludes(어간_받침, currentSyllable.jongseong) && next.choseong !== 'ㅂ';
+    // [예외 처리]
+    // 제24·25항에서 다음 글자의 종성(받침)이 자음군 단순화 대상에 해당할 경우,
+    // 자음군이 단순화되면서 남은 받침이 비음화되거나 연음되어,
+    // 일반적인 된소리 현상이 발생하지 않는다. (예: 힘듦[힘듬], 점잖다[점잔타])
+    const 제24_25항조건 =
+      arrayIncludes(어간_받침, currentSyllable.jongseong) &&
+      next.choseong !== 'ㅂ' &&
+      !arrayIncludes(자음군_단순화, next.jongseong);
 
     if (제23항조건 || 제24_25항조건) {
       next.choseong = 된소리[next.choseong];

@@ -292,6 +292,13 @@ describe('standardizePronunciation', () => {
         expect(standardizePronunciation('넋받이')).toBe('넉빠지');
         expect(standardizePronunciation('삯돈')).toBe('삭똔');
       });
+
+      it('다음 음절의 받침이 "자음군 단순화" 대상이어도 23항의 된소리는 적용한다', () => {
+        expect(standardizePronunciation('책값')).toBe('책깝');
+        expect(standardizePronunciation('옷값')).toBe('옫깝');
+        expect(standardizePronunciation('같잖다')).toBe('갇짠타');
+        expect(standardizePronunciation('값지다')).toBe('갑찌다');
+      });
     });
 
     describe('24항', () => {
@@ -313,6 +320,11 @@ describe('standardizePronunciation', () => {
         expect(standardizePronunciation('핥다')).toBe('할따');
         expect(standardizePronunciation('훑소')).toBe('훌쏘');
         expect(standardizePronunciation('떫지')).toBe('떨찌');
+      });
+
+      it('어간 받침 뒤 음절의 받침이 "자음군 단순화" 대상이면 24·25항의 된소리를 적용하지 않는다', () => {
+        expect(standardizePronunciation('힘듦')).toBe('힘듬');
+        expect(standardizePronunciation('점잖다')).toBe('점잔타');
       });
     });
   });
