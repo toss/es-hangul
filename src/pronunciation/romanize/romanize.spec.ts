@@ -74,6 +74,7 @@ describe('romanize', () => {
     expect(romanize('한국어!')).toBe('hangugeo!');
     expect(romanize('')).toBe('');
     expect(romanize('!?/')).toBe('!?/');
+    expect(romanize('"피읖"밥이')).toBe('"pieup"babi');
   });
 
   it('한글과 영어가 혼합된 경우에는 영어는 그대로 반환된다', () => {

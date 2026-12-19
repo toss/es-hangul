@@ -35,6 +35,13 @@ describe('standardizePronunciation', () => {
         expect(standardizePronunciation('히읗이')).toBe('히으시');
       });
 
+      it('자모의 이름 앞에 따옴표, 괄호 등 한글이 아닌 문자가 있어도 같은 규칙을 적용한다', () => {
+        expect(standardizePronunciation('(디귿이)')).toBe('(디그시)');
+        expect(standardizePronunciation('“히읗이”')).toBe('“히으시”');
+        expect(standardizePronunciation('"디귿"각이')).toBe('"디귿"까기');
+        expect(standardizePronunciation('"피읖"밥이')).toBe('"피읍"빠비');
+      });
+
       it('자모의 이름이 "ㄱ, ㄴ, ㄹ, ㅁ, ㅂ, ㅅ, ㅇ"일 경우', () => {
         expect(standardizePronunciation('기역이')).toBe('기여기');
         expect(standardizePronunciation('니은이')).toBe('니으니');

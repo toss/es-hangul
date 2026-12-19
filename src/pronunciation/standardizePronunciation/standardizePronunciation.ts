@@ -69,13 +69,17 @@ export function standardizePronunciation(hangul: string, options: Options = { ha
     return exceptionResult;
   }
 
-  const processSyllables = (syllables: Syllable[], phrase: string, options: Options) =>
-    syllables.map((currentSyllable, index, array) => {
+  const processSyllables = (syllables: Syllable[], options: Options) => {
+    // 제16항은 앞 음절과 함께 자모 이름인지 확인하므로, 한글이 아닌 문자를 뺀 원래 음절로 비교한다.
+    const hangulPhrase = syllables
+      .map(({ choseong, jungseong, jongseong }) => combineCharacter(choseong, jungseong, jongseong))
+      .join('');
+    return syllables.map((currentSyllable, index, array) => {
       const nextSyllable = index < array.length - 1 ? array[index + 1] : null;
 
       const { current, next } = applyRules({
         currentSyllable,
-        phrase,
+        phrase: hangulPhrase,
         index,
         nextSyllable,
         options,
@@ -87,10 +91,11 @@ export function standardizePronunciation(hangul: string, options: Options = { ha
 
       return current;
     });
+  };
 
   const transformHangulPhrase = (phrase: string, options: Options): string => {
     const { notHangulPhrase, disassembleHangul } = 음절분해(phrase);
-    const processedSyllables = processSyllables(disassembleHangul, phrase, options);
+    const processedSyllables = processSyllables(disassembleHangul, options);
 
     return assembleChangedHangul(processedSyllables, notHangulPhrase);
   };
