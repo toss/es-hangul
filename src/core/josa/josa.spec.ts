@@ -1,3 +1,4 @@
+import { expectTypeOf } from 'vitest';
 import { josa } from './josa';
 
 describe('josa', () => {
@@ -74,6 +75,30 @@ describe('josa', () => {
   });
   it('단어가 빈 문자열일 경우 빈 문자열을 반환한다.', () => {
     expect(josa('', '이/가')).toBe('');
+  });
+});
+
+describe('josa with ignoreNonHangul', () => {
+  it.each(['Shampoo', 'URL', '상품A', '한글\n', 'ㄱ', '한', '😊', ''])('does not append a particle to %j', word => {
+    expect(josa(word, '이/가', { ignoreNonHangul: true })).toBe(word);
+  });
+
+  it('continues to use the final syllable even in mixed-script labels', () => {
+    expect(josa('샴푸', '이/가', { ignoreNonHangul: true })).toBe('샴푸가');
+    expect(josa('외국인', '이/가', { ignoreNonHangul: true })).toBe('외국인이');
+    expect(josa('New상품', '이/가', { ignoreNonHangul: true })).toBe('New상품이');
+  });
+
+  it('preserves the existing return type unless the option may be enabled', () => {
+    expectTypeOf(josa('URL', '이/가')).toEqualTypeOf<'URL이' | 'URL가'>();
+    expectTypeOf(josa('URL', '이/가', { ignoreNonHangul: false })).toEqualTypeOf<'URL이' | 'URL가'>();
+    expectTypeOf(josa('URL', '이/가', { ignoreNonHangul: true })).toEqualTypeOf<'URL' | 'URL이' | 'URL가'>();
+  });
+
+  it('preserves the existing default, the disabled option and josa.pick', () => {
+    expect(josa('URL', '이/가')).toBe('URL이');
+    expect(josa('URL', '이/가', { ignoreNonHangul: false })).toBe('URL이');
+    expect(josa.pick('외국인', '이/가')).toBe('이');
   });
 });
 
