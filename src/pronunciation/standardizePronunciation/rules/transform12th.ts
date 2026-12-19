@@ -94,7 +94,8 @@ function handleNextChoseongIsㅇ(current: Syllable, next: Syllable): ReturnSylla
 function handleCurrentJongseongIsㅇ(current: Syllable): Pick<ReturnSyllables, 'current'> {
   const updatedCurrent = { ...current };
 
-  updatedCurrent.jongseong = replace받침ㅎ(updatedCurrent);
+  // 말끝의 받침 'ㅎ'은 대표음 [ㄷ]으로 발음한다. (예: 히읗[히읃])
+  updatedCurrent.jongseong = updatedCurrent.jongseong === 'ㅎ' ? 'ㄷ' : replace받침ㅎ(updatedCurrent);
   return { current: updatedCurrent };
 }
 

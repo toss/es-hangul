@@ -50,6 +50,7 @@ describe('romanize', () => {
     expect(romanize('월곶')).toBe('wolgot');
     expect(romanize('벚꽃')).toBe('beotkkot');
     expect(romanize('한밭')).toBe('hanbat');
+    expect(romanize('히읗')).toBe('hieut');
   });
 
   it('"ㄹ"은 모음 앞에서는 "r"로, 자음 앞이나 어말에서는 "l"로 적는다. 단, "ㄹㄹ"은 "ll"로 적는다', () => {

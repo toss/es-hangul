@@ -219,6 +219,8 @@ describe('standardizePronunciation', () => {
       it('"다음 음절이 없는 경우"', () => {
         expect(standardizePronunciation('많')).toBe('만');
         expect(standardizePronunciation('싫')).toBe('실');
+        expect(standardizePronunciation('히읗')).toBe('히읃');
+        expect(standardizePronunciation('히읗만')).toBe('히은만');
       });
     });
 

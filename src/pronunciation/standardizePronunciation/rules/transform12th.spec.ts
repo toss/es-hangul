@@ -155,4 +155,18 @@ describe('transform12th', () => {
       next: null,
     });
   });
+
+  it('다음 음절이 없을 때 받침 "ㅎ"은 대표음 "ㄷ"으로 발음한다', () => {
+    const current = defined(disassembleCompleteCharacter('읗'));
+    const next = null;
+
+    expect(transform12th(current, next)).toEqual({
+      current: {
+        choseong: 'ㅇ',
+        jungseong: 'ㅡ',
+        jongseong: 'ㄷ',
+      },
+      next: null,
+    });
+  });
 });
